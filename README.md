@@ -14,6 +14,10 @@ Put an always-on Linux box on your home network, connect it to Muse over a priva
 
 You need to be comfortable copy-pasting terminal commands for the first hour. After that, it's prompts.
 
+### Other hardware works
+
+A used thin client, mini-PC, old laptop, or NAS that can run Debian/Ubuntu and stay on 24/7 is fine — aim for 4 GB+ RAM, a real SSD (avoid tiny/slow eMMC-only units), and wired Ethernet. Before buying used, check: power adapter included, BIOS not password-locked, and an "AC recovery / restore on power loss" BIOS setting so it boots itself after an outage.
+
 ## Kickstart
 
 ### 1. Install the OS
