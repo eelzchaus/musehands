@@ -4,6 +4,8 @@
 
 Put an always-on Linux box on your home network, connect it to Muse over a private mesh VPN, and give Muse SSH access to it. From then on you build by prompting: Muse installs services, controls devices, watches sensors, and writes software on that box.
 
+![The basic setup: you prompt Muse in the cloud, Muse SSHes over the Tailscale private mesh VPN — no port forwarding — to an always-on Linux box (Raspberry Pi or thin client) in your home, which talks to your home devices on the local network](setup-diagram.png)
+
 ## What you need
 
 | Item | Notes | Rough cost |
