@@ -1,4 +1,4 @@
-# MuseHands: Give Your Muse Hands (Muse + Linux Box + Tailscale)
+# Give your Muse Hands
 
 Put an always-on Linux box on your home network, connect it to Muse over a private mesh VPN, and give Muse SSH access to it. From then on you build by prompting: Muse installs services, controls devices, watches sensors, and writes software on that box.
 
