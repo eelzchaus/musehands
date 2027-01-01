@@ -1,4 +1,4 @@
-# Give Your Muse Hands: Muse + Raspberry Pi + Tailscale
+# MuseHands: Give Your Muse Hands (Muse + Linux Box + Tailscale)
 
 Put an always-on Linux box on your home network, connect it to Muse over a private mesh VPN, and give Muse SSH access to it. From then on you build by prompting: Muse installs services, controls devices, watches sensors, and writes software on that box.
 
@@ -7,7 +7,7 @@ Put an always-on Linux box on your home network, connect it to Muse over a priva
 | Item | Notes | Rough cost |
 |---|---|---|
 | Muse account | Your personal Muse | Your plan |
-| Raspberry Pi 5 (4–8 GB) + power supply + microSD/SSD | Any always-on Linux box works (mini-PC, thin client, NAS). Pi 5 is cheap, silent, low-power. | ~$80–120 |
+| Always-on Linux box: Raspberry Pi 5 (4–8 GB) + power supply + microSD/SSD, **or a used thin client / mini-PC** | Pi 5 is cheap, silent, low-power. Used thin clients (HP EliteDesk Mini / t640, Dell Wyse 5070, Lenovo ThinkCentre Tiny) are often cheaper, x86, with more CPU/RAM and low idle draw — great if you find one with SSD + power adapter included. Any always-on Linux box works (mini-PC, NAS, old laptop). | Pi ~$80–120; used thin client ~$60–140 |
 | Ethernet cable | Wire it if you can. Wired is boring and reliable. | ~$5 |
 | Tailscale account | Free tier is plenty. Private mesh VPN — no ports opened on your router. | Free |
 | Home network | Normal router. No port forwarding, no static ISP IP. | — |
@@ -18,8 +18,8 @@ You need to be comfortable copy-pasting terminal commands for the first hour. Af
 
 ### 1. Install the OS
 
-1. Write **Raspberry Pi OS Lite (64-bit)** with Raspberry Pi Imager. (Any Debian/Ubuntu works.)
-2. In Imager settings, pre-configure: hostname (e.g. `pi5`), username + strong password, **enable SSH**, Wi-Fi if you can't wire it.
+1. Pi: write **Raspberry Pi OS Lite (64-bit)** with Raspberry Pi Imager. Thin client / mini-PC: install **Debian** (netinst, SSH server task) from a USB stick. Any Debian/Ubuntu works — the rest of this guide is identical.
+2. Pre-configure: hostname (e.g. `pi5`), username + strong password, **enable SSH**, Wi-Fi if you can't wire it.
 3. Boot it, find its address in your router's client list, confirm SSH works:
 
 ```bash
