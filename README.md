@@ -1,6 +1,6 @@
 # Give your Muse Hands
 
-<img src="muse-surfing-pi.png" alt="Muse surfing on a Raspberry Pi" width="320">
+<img src="muse-surfing-pi.png" alt="Muse with cyborg gauntlet hands surfing on a Raspberry Pi" width="360">
 
 Put an always-on Linux box on your home network, connect it to Muse over a private mesh VPN, and give Muse SSH access to it. From then on you build by prompting: Muse installs services, controls devices, watches sensors, and writes software on that box.
 
