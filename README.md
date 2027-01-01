@@ -28,47 +28,21 @@ A used thin client, mini-PC, old laptop, or NAS that can run Debian/Ubuntu and s
 2. Pre-configure before first boot. In Raspberry Pi Imager, click the gear / "Edit settings" and set: hostname (e.g. `pi5`), username + strong password, **enable SSH** (Services tab → Enable SSH → password authentication for now), Wi-Fi if you can't wire it. On Debian, tick **SSH server** in the software selection screen during install.
 3. Boot it with Ethernet plugged in if possible. Give it a minute or two on first boot.
 
-#### Get in with SSH (first time, no terminal experience assumed)
+#### Get in with SSH
 
-SSH is how you type commands on the Pi from your own computer. You need two things: the Pi's **address** and the **username/password** you set above.
+1. Open a terminal. **Windows:** press the Windows key, type `PowerShell`, press Enter. **Mac:** press Cmd+Space, type `Terminal`, press Enter.
+2. Type this (your username and hostname from step 1) and press Enter:
 
-**Find the address** — try these in order:
+   ```bash
+   ssh youruser@pi5.local
+   ```
 
-- **Hostname:** if you named it `pi5`, the address is usually `pi5.local` on your home network (this is called mDNS/Bonjour; works out of the box on Mac, and on most Windows 10/11 machines).
-- **Router client list:** open your router's app or admin page (often `192.168.1.1` or `192.168.0.1` in a browser), find "Connected devices" / "DHCP clients", and look for your hostname. Note the IP, e.g. `192.168.1.42`. This is also where you'll set the DHCP reservation in step 2.
-- **Later, Tailscale:** once step 3 is done, the Tailscale admin console (login.tailscale.com) lists the machine with its `100.x.x.x` address and name — that address works from anywhere, not just home.
+   No luck? Open your router's connected-devices list, find the Pi's IP, and type `ssh youruser@192.168.1.42` instead (use your Pi's IP).
+3. First time only, it asks `Are you sure you want to continue connecting?` Type `yes`, press Enter.
+4. Type your password, press Enter. Nothing shows as you type — that's normal.
+5. Prompt like `youruser@pi5:~ $` means you're in — commands now run on the Pi. Type `exit`, press Enter, to leave.
 
-**Open a terminal on your computer:**
-
-- **Windows:** press the Windows key, type `PowerShell`, press Enter. (Or right-click the Start button → Terminal.) A blue/black window with a blinking cursor opens — that's it, you're ready to type. SSH is built into Windows 10/11; nothing to install.
-- **Mac:** press Cmd+Space, type `Terminal`, press Enter.
-- **Phone/tablet:** install an SSH app — **Termius** (iOS/Android, free tier is fine) is the common pick. Add a new host with the address, username, and password. Handy later for checking on the box from the couch.
-
-**Connect.** Type this, swapping in your username and address, then press Enter:
-
-```bash
-ssh youruser@pi5.local
-```
-
-or with an IP:
-
-```bash
-ssh youruser@192.168.1.42
-```
-
-What happens next, so nothing surprises you:
-
-1. **First connection only:** you'll see `The authenticity of host 'pi5.local' can't be established... Are you sure you want to continue connecting (yes/no)?` Type `yes` and press Enter. This is normal — your computer is memorizing the Pi's identity.
-2. **Password prompt:** `youruser@pi5.local's password:` — type your password and press Enter. **Nothing appears as you type** — no dots, no stars. That's normal, not frozen. Just type it blind and press Enter.
-3. **Success looks like:** a welcome message, then a prompt like `youruser@pi5:~ $` with a blinking cursor. That prompt means you're now typing *on the Pi*, not your own computer. Try `hostname` and `uptime` to see it answer.
-4. **To leave:** type `exit` and press Enter. You're back on your own machine.
-
-**If it doesn't connect:**
-
-- **`Connection refused`** — the Pi is reachable but SSH isn't running. Pi: re-check Imager settings (SSH enabled?) or plug in a monitor/keyboard, log in, run `sudo raspi-config` → Interface Options → SSH → Enable. Thin client/Debian: log in at the console and run `sudo apt install openssh-server`, then `sudo systemctl enable --now ssh`.
-- **`Connection timed out` / `Could not resolve hostname`** — wrong address, Pi still booting, or you're not on the same network. Re-check the router client list, confirm the Ethernet cable/link lights, wait a minute, and try the numeric IP instead of `.local`. Guest Wi-Fi networks often block device-to-device traffic — use your main network.
-- **`Permission denied`** — wrong username or password. Username is case-sensitive and is the one you created in Imager/installer, not your computer's login. Three failed tries and it disconnects; just run the `ssh` command again.
-- **Typo'd a command?** Ctrl+C cancels whatever is running and gives you a fresh prompt. Up-arrow recalls your last command so you can fix it instead of retyping.
+Errors: `Connection refused` = SSH not enabled (re-check Imager settings; Debian: `sudo apt install openssh-server`). `Timed out` / `Could not resolve` = wrong address or network — use the IP from the router list. `Permission denied` = wrong username or password — run the `ssh` command again.
 
 ### 2. Pin its address
 
