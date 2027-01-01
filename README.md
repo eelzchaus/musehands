@@ -117,6 +117,10 @@ Each of these is one prompt:
 Examples of what this setup can produce, each driven by prompts + screenshot feedback:
 
 - **Energy app ([HomEnergy](https://github.com/eelzchaus/HomEnergy), private repo — access by invite):** *"Build an Android app (APK) showing drawing vs. feeding from my energy monitor, with history and a home-screen widget. Log data every minute on the Pi so charts work when the app is closed. Mock up the widget first."*
+
+  <img src="home-energy.png" alt="HomEnergy app home screen: cute snow-covered house scene, DRAWING 5.2 kW with used/solar hero graph, making/using cards, today totals, and where power is going now" width="360">
+
+  *HomEnergy, built and iterated by prompts — live drawing/feeding, history, and widgets.*
 - **Kitchen e-ink display:** *"Mock up an 800×480 e-ink dashboard: date, weather, moon phase, solar. Iterate with me before we buy parts."* Design first, hardware second; the Pi renders frames, an ESP32 refreshes the panel.
 
   ![Kitchen e-ink dashboard mockup: date header with zodiac critters in the top corners, weather and moon phase, and a bottom section with a sleepy house and solar hero graph](kitchen-dashboard-mockup.webp)
